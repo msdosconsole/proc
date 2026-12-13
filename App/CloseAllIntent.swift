@@ -2,8 +2,8 @@ import AppIntents
 import Foundation
 
 struct CloseAllIntent: AppIntent {
-    static let title: LocalizedStringResource = "Закрыть все процессы"
-    static let description = IntentDescription("Штатно завершает доступные процессы с учётом исключений.")
+    static let title: LocalizedStringResource = "Quit All Processes"
+    static let description = IntentDescription("Quits eligible processes normally, respecting your exclusions.")
     static let openAppWhenRun = true
     static let isDiscoverable = false
 
@@ -37,8 +37,8 @@ enum WidgetCommandError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .appUnavailable: "Откройте «Проц» и повторите действие."
-        case .busy: "В «Проц» уже открыто подтверждение или выполняется завершение."
+        case .appUnavailable: String(localized: "Open Proc and try again.")
+        case .busy: String(localized: "Proc is already showing a confirmation or quitting processes.")
         }
     }
 }

@@ -6,7 +6,7 @@ struct ProcApp: App {
     @FocusedValue(\.processSearchAction) private var focusSearch
 
     var body: some Scene {
-        Window("Проц", id: "processes") {
+        Window("Proc", id: "processes") {
             ProcessWindow(model: model)
                 .onOpenURL { url in
                     guard url.absoluteString == "processdesk://review-force-all" else { return }
@@ -18,7 +18,7 @@ struct ProcApp: App {
         .commands {
             CommandGroup(replacing: .newItem) {}
             CommandGroup(after: .textEditing) {
-                Button("Найти процесс") { focusSearch?() }
+                Button("Find Process") { focusSearch?() }
                     .keyboardShortcut("f", modifiers: .command)
                     .disabled(focusSearch == nil)
             }
@@ -40,12 +40,12 @@ extension FocusedValues {
 private enum ProcessScope: String, CaseIterable {
     case all, apps, standalone, exceptions
 
-    var title: String {
+    var title: LocalizedStringKey {
         switch self {
-        case .all: "Все процессы"
-        case .apps: "Приложения"
-        case .standalone: "Без приложения"
-        case .exceptions: "Исключения"
+        case .all: "All Processes"
+        case .apps: "Applications"
+        case .standalone: "Standalone"
+        case .exceptions: "Exclusions"
         }
     }
 
@@ -58,10 +58,10 @@ private enum ProcessScope: String, CaseIterable {
         }
     }
 
-    var heading: String {
+    var heading: LocalizedStringKey {
         switch self {
-        case .all: "Процессы"
-        case .standalone: "Отдельные процессы"
+        case .all: "Processes"
+        case .standalone: "Standalone Processes"
         default: title
         }
     }
@@ -168,7 +168,7 @@ struct ProcessWindow: View {
                     .foregroundStyle(accent)
                     .background(accent.opacity(0.13), in: RoundedRectangle(cornerRadius: 10))
                     .accessibilityHidden(true)
-                Text("Проц").font(.system(size: 26, weight: .bold)).tracking(-1.3)
+                Text("Proc").font(.system(size: 26, weight: .bold)).tracking(-1.3)
             }
             .padding(.horizontal, 9)
             .padding(.bottom, 23)
@@ -212,26 +212,32 @@ struct ProcessWindow: View {
                     .font(.system(size: 28, weight: .semibold))
                     .tracking(-0.9)
                     .accessibilityAddTraits(.isHeader)
-                Text(model.hasSnapshot ? "В списке: \(visible.count)" : "Читаем список процессов…")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
+                Group {
+                    if model.hasSnapshot {
+                        Text("In list: \(visible.count)")
+                    } else {
+                        Text("Reading processes…")
+                    }
+                }
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
             }
             Spacer(minLength: 12)
             if scope == .exceptions && !model.exclusions.isEmpty {
-                Button("Управлять…") { showsExclusions = true }
+                Button("Manage…") { showsExclusions = true }
             }
             HStack(spacing: 7) {
                 Image(systemName: "magnifyingglass")
                     .foregroundStyle(.secondary)
                     .accessibilityHidden(true)
-                TextField("Имя или PID", text: $search)
+                TextField("Name or PID", text: $search)
                     .textFieldStyle(.plain)
                     .focused($searchFocused)
-                    .accessibilityLabel("Поиск процессов")
+                    .accessibilityLabel("Search processes")
                     .onExitCommand { search = "" }
                 if !search.isEmpty {
-                    Button("Очистить поиск", systemImage: "xmark.circle.fill") { search = "" }
+                    Button("Clear search", systemImage: "xmark.circle.fill") { search = "" }
                         .labelStyle(.iconOnly)
                         .buttonStyle(.plain)
                         .foregroundStyle(.secondary)
@@ -249,7 +255,7 @@ struct ProcessWindow: View {
 
     private var processTable: some View {
         Table(visible, selection: $selection, sortOrder: $sort) {
-            TableColumn("Процесс", value: \.name) { item in
+            TableColumn("Process", value: \.name) { item in
                 HStack(spacing: 8) {
                     if let icon = item.row.appIcon {
                         Image(nsImage: icon)
@@ -270,22 +276,22 @@ struct ProcessWindow: View {
                         Image(systemName: "shield")
                             .imageScale(.small)
                             .foregroundStyle(.secondary)
-                            .help("Исключён из массового завершения")
-                            .accessibilityLabel("Исключён из массового завершения")
+                            .help("Excluded from bulk quit")
+                            .accessibilityLabel("Excluded from bulk quit")
                     }
                     if !item.row.process.canStop {
                         Image(systemName: "lock")
                             .imageScale(.small)
                             .foregroundStyle(.secondary)
-                            .help("Только просмотр")
-                            .accessibilityLabel("Только просмотр")
+                            .help("Read-only")
+                            .accessibilityLabel("Read-only")
                     }
                 }
-                .help(item.row.process.path ?? "Путь недоступен")
+                .help(item.row.process.path.map { Text(verbatim: $0) } ?? Text("Path unavailable"))
             }
             .width(min: 170, ideal: 270)
 
-            TableColumn("Приложение", value: \.appName) { item in
+            TableColumn("Application", value: \.appName) { item in
                 Text(item.appName.isEmpty ? "—" : item.appName)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -307,9 +313,9 @@ struct ProcessWindow: View {
         .contextMenu(forSelectionType: ProcessIdentity.self) { ids in
             let targets = visible.map(\.row.process).filter { $0.canStop && ids.contains($0.id) }
             if !targets.isEmpty {
-                Button("Завершить") { Task { await model.execute(targets, mode: .normal) } }
+                Button("Quit") { Task { await model.execute(targets, mode: .normal) } }
                     .disabled(model.running)
-                Button("Завершить принудительно…") { model.prepare(targets, mode: .force) }
+                Button("Force Quit Selection…") { model.prepare(targets, mode: .force) }
                     .disabled(model.running)
                 exclusionActions(for: targets)
             }
@@ -321,38 +327,38 @@ struct ProcessWindow: View {
                         emptyTitle,
                         systemImage: !search.isEmpty ? "magnifyingglass" : scope.symbol,
                         description: scope == .exceptions && search.isEmpty && model.exclusions.isEmpty
-                            ? Text("Добавьте процесс через меню «Действия».") : nil
+                            ? Text("Add a process from the Actions menu.") : nil
                     )
                     .allowsHitTesting(false)
                 } else {
-                    ProgressView().controlSize(.small).accessibilityLabel("Читаем список процессов")
+                    ProgressView().controlSize(.small).accessibilityLabel("Reading processes")
                 }
             }
         }
     }
 
-    private var emptyTitle: String {
-        if !search.isEmpty { return "Ничего не найдено" }
-        return scope == .exceptions ? "Нет активных исключений" : "Нет процессов"
+    private var emptyTitle: LocalizedStringKey {
+        if !search.isEmpty { return "No matches" }
+        return scope == .exceptions ? "No active exclusions" : "No processes"
     }
 
     private var actions: some View {
         Menu {
-            Button("Принудительно завершить выбранные…") {
+            Button("Force Quit Selected…") {
                 model.prepare(selected, mode: .force)
             }
             .disabled(selected.isEmpty || model.running)
-            Button("Принудительно завершить все…") {
+            Button("Force Quit All…") {
                 model.prepare(model.bulkTargets, mode: .force)
             }
             .disabled(model.bulkTargets.isEmpty || model.running)
             Divider()
             exclusionActions(for: selected)
             Divider()
-            Button("Обновить список") { Task { await model.refresh() } }
+            Button("Refresh List") { Task { await model.refresh() } }
                 .keyboardShortcut("r", modifiers: .command)
         } label: {
-            Label("Действия", systemImage: "ellipsis.circle")
+            Label("Actions", systemImage: "ellipsis.circle")
                 .labelStyle(.iconOnly)
                 .frame(width: 30, height: 32)
                 .contentShape(Rectangle())
@@ -360,14 +366,14 @@ struct ProcessWindow: View {
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
         .fixedSize()
-        .help("Действия с процессами")
+        .help("Process actions")
     }
 
     @ViewBuilder
     private func exclusionActions(for targets: [RunningProcess]) -> some View {
-        Button("Исключить из массового завершения") { model.setExclusion(true, for: targets) }
+        Button("Exclude from Bulk Quit") { model.setExclusion(true, for: targets) }
             .disabled(model.running || !targets.contains { !model.isExcluded($0) })
-        Button("Снять исключение") { model.setExclusion(false, for: targets) }
+        Button("Remove Exclusion") { model.setExclusion(false, for: targets) }
             .disabled(model.running || !targets.contains(where: model.isExcluded))
     }
 
@@ -375,20 +381,20 @@ struct ProcessWindow: View {
         HStack(spacing: 9) {
             if model.running {
                 ProgressView().controlSize(.small)
-                Text("Завершаем процессы…")
+                Text("Quitting processes…")
                     .foregroundStyle(.secondary)
             } else if !selected.isEmpty {
-                Text("Выбрано: \(selected.count)")
+                Text("Selected: \(selected.count)")
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
             }
             Spacer()
-            Button("Завершить все…") {
+            Button("Quit All…") {
                 model.prepare(model.bulkTargets, mode: .normal)
             }
-            .help("Проверить цели во всём списке с учётом исключений")
+            .help("Review eligible processes from the full list")
             .disabled(model.bulkTargets.isEmpty || model.running)
-            Button("Завершить выбранные") {
+            Button("Quit Selected") {
                 let targets = selected
                 Task { await model.execute(targets, mode: .normal) }
             }
@@ -406,10 +412,10 @@ struct ProcessWindow: View {
                 .foregroundStyle(accent)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
-                Text("Завершилось: \(report.exited) · Осталось: \(report.remaining.count)")
+                Text("Quit: \(report.exited) · Remaining: \(report.remaining.count)")
                     .font(.callout.weight(.semibold))
                 if !report.relaunched.isEmpty {
-                    Text("Новые экземпляры: \(report.relaunched.joined(separator: ", "))")
+                    Text("Relaunched: \(report.relaunched.joined(separator: ", "))")
                         .lineLimit(2)
                 }
                 if !report.details.isEmpty {
@@ -420,12 +426,12 @@ struct ProcessWindow: View {
             }
             Spacer()
             if report.mode == .normal && !report.remaining.isEmpty {
-                Button("Завершить оставшиеся…") {
+                Button("Quit Remaining…") {
                     model.prepare(report.remaining, mode: .force)
                 }
                 .disabled(model.running)
             }
-            Button("Закрыть отчёт", systemImage: "xmark") { model.dismissReport() }
+            Button("Close report", systemImage: "xmark") { model.dismissReport() }
                 .labelStyle(.iconOnly)
                 .buttonStyle(.borderless)
         }
@@ -437,7 +443,7 @@ struct ProcessWindow: View {
 }
 
 private func formatCPU(_ value: Double) -> String {
-    value.formatted(.number.precision(.fractionLength(1))) + " %"
+    (value / 100).formatted(.percent.precision(.fractionLength(1)))
 }
 
 private struct CPUPanel: View {
@@ -447,10 +453,10 @@ private struct CPUPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 7) {
-            Label("CPU процессов", systemImage: "waveform")
+            Label("Process CPU", systemImage: "waveform")
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.secondary)
-                .help("Суммарная загрузка процессов в списке. 100 % соответствует одному ядру.")
+                .help("Combined CPU usage of the listed processes. 100% represents one core.")
             Text(current.map(formatCPU) ?? "—")
                 .font(.system(size: 27, weight: .semibold))
                 .tracking(-0.7)
@@ -509,9 +515,9 @@ private struct ExclusionsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Сохранённые исключения").font(.title2.weight(.semibold))
+            Text("Saved Exclusions").font(.title2.weight(.semibold))
             if model.exclusions.isEmpty {
-                ContentUnavailableView("Нет исключений", systemImage: "shield")
+                ContentUnavailableView("No exclusions", systemImage: "shield")
                     .frame(height: 180)
             } else {
                 List(model.exclusions.sorted(), id: \.self) { key in
@@ -531,7 +537,7 @@ private struct ExclusionsView: View {
                         }
                         .help(key)
                         Spacer()
-                        Button("Снять исключение") { model.removeExclusion(key) }
+                        Button("Remove Exclusion") { model.removeExclusion(key) }
                             .disabled(model.running)
                     }
                     .padding(.vertical, 3)
@@ -540,7 +546,7 @@ private struct ExclusionsView: View {
             }
             HStack {
                 Spacer()
-                Button("Готово") { dismiss() }.keyboardShortcut(.defaultAction)
+                Button("Done") { dismiss() }.keyboardShortcut(.defaultAction)
             }
         }
         .padding(20)
@@ -554,14 +560,17 @@ private struct StopReview: View {
     let proceed: () -> Void
 
     var body: some View {
+        let title: LocalizedStringKey = plan.mode == .force ? "Force quit processes?" : "Confirm quit"
+        let warning: LocalizedStringKey = plan.mode == .force
+            ? "Unsaved changes in these processes may be lost."
+            : "Applications may ask you to save your changes before quitting."
+
         VStack(alignment: .leading, spacing: 14) {
-            Label(plan.mode == .force ? "Завершить принудительно?" : "Подтвердите завершение",
+            Label(title,
                   systemImage: plan.mode == .force ? "exclamationmark.triangle" : "stop.circle")
                 .font(.title2.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
-            Text(plan.mode == .force
-                 ? "Несохранённые изменения в этих процессах могут быть потеряны."
-                 : "Приложения могут попросить сохранить изменения перед выходом.")
+            Text(warning)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             List(plan.targets.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }) { target in
@@ -575,12 +584,12 @@ private struct StopReview: View {
             .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(.primary.opacity(0.1)) }
             .frame(height: 235)
             HStack {
-                Text("Процессов: \(plan.targets.count)")
+                Text("Processes: \(plan.targets.count)")
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
                 Spacer()
-                Button("Отмена", action: cancel).keyboardShortcut(.cancelAction)
-                Button("Завершить", role: plan.mode == .force ? .destructive : nil, action: proceed)
+                Button("Cancel", action: cancel).keyboardShortcut(.cancelAction)
+                Button("Quit", role: plan.mode == .force ? .destructive : nil, action: proceed)
                     .buttonStyle(.borderedProminent)
                     .tint(plan.mode == .force ? .red : nil)
             }

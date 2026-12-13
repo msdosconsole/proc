@@ -5,14 +5,14 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.0.2"
-    CURRENT_PROJECT_VERSION: 4
+    MARKETING_VERSION: "1.0.3"
+    CURRENT_PROJECT_VERSION: 5
     CODE_SIGN_STYLE: Automatic
 targets:
   Proc:
     type: application
     platform: macOS
-    sources: [App, Core]
+    sources: [App, Core, Localization]
     info:
       path: App/Info.plist
       properties:
@@ -38,6 +38,7 @@ targets:
     sources:
       - Widget
       - App/CloseAllIntent.swift
+      - Localization
     info:
       path: Widget/Info.plist
       properties:

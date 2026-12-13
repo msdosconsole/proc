@@ -7,11 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		067AAB8ED5A6744E08A17DB2 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AB509ED287BA451E7F58E4EB /* Localizable.xcstrings */; };
 		0F2F71B1D144BAA3C9E96232 /* ProcApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33423E3D471E9BC875349F34 /* ProcApp.swift */; };
+		22E56F571CD5905E40575830 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7886280D8EE3786B0C18C4EE /* InfoPlist.xcstrings */; };
 		436C37FE8F7A363F12A79CCE /* CloseAllIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D42A479B4E51EF59A62D790 /* CloseAllIntent.swift */; };
+		48A9344A776E30E590374ECA /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AB509ED287BA451E7F58E4EB /* Localizable.xcstrings */; };
 		96B41ACC01D005E8E5589B62 /* ProcessModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF2730243BAACD73A5EAB44F /* ProcessModel.swift */; };
 		9E6ED4F07D0FAAB835FE35C6 /* ProcessDeskWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D96A1BA32685126AC06376E /* ProcessDeskWidget.swift */; };
 		A12ABD7D0A43C57F86EE0EB0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 257B1B5CC91193BE2342A593 /* Assets.xcassets */; };
+		ACAF95E9648E1FCCD34617E7 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7886280D8EE3786B0C18C4EE /* InfoPlist.xcstrings */; };
 		BB82139469B4D8325D536EF7 /* Processes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F542CF0185EFB69C15A4C1 /* Processes.swift */; };
 		E6FE3F76DBC5D78F8D833863 /* CloseAllIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D42A479B4E51EF59A62D790 /* CloseAllIntent.swift */; };
 		F67F322EB9AE66BAA1F1DB24 /* ProcessDeskWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D9011534DF979191AB3662CE /* ProcessDeskWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -50,6 +54,8 @@
 		4D96A1BA32685126AC06376E /* ProcessDeskWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessDeskWidget.swift; sourceTree = "<group>"; };
 		517674EF9F98AC674F482F1D /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
 		58434658D7CCC629489EA20E /* Proc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Proc.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7886280D8EE3786B0C18C4EE /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		AB509ED287BA451E7F58E4EB /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		AF2730243BAACD73A5EAB44F /* ProcessModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessModel.swift; sourceTree = "<group>"; };
 		C6F542CF0185EFB69C15A4C1 /* Processes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Processes.swift; sourceTree = "<group>"; };
 		D9011534DF979191AB3662CE /* ProcessDeskWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ProcessDeskWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -100,9 +106,19 @@
 			children = (
 				737D89DB2DB3BAEC2083B83A /* App */,
 				B251CA7DB3ABC170C6EDCAE6 /* Core */,
+				CAFF369816EE87836628673C /* Localization */,
 				76413902E4D68CB79C9835AE /* Widget */,
 				84B7AC2296F05C415979C913 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		CAFF369816EE87836628673C /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				7886280D8EE3786B0C18C4EE /* InfoPlist.xcstrings */,
+				AB509ED287BA451E7F58E4EB /* Localizable.xcstrings */,
+			);
+			path = Localization;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -133,6 +149,7 @@
 			buildConfigurationList = 1C0119257487EF662134E9F6 /* Build configuration list for PBXNativeTarget "ProcessDeskWidget" */;
 			buildPhases = (
 				E1E11BC2E2ABF80CFCA90F91 /* Sources */,
+				CEC1FE5BE4A906161E7D4DEF /* Resources */,
 			);
 			buildRules = (
 			);
@@ -168,6 +185,7 @@
 			knownRegions = (
 				Base,
 				en,
+				ru,
 			);
 			mainGroup = C02B41DCF2B74FFAEB75BDC4;
 			minimizedProjectReferenceProxies = 1;
@@ -188,6 +206,17 @@
 			buildActionMask = 2147483647;
 			files = (
 				A12ABD7D0A43C57F86EE0EB0 /* Assets.xcassets in Resources */,
+				22E56F571CD5905E40575830 /* InfoPlist.xcstrings in Resources */,
+				067AAB8ED5A6744E08A17DB2 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CEC1FE5BE4A906161E7D4DEF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ACAF95E9648E1FCCD34617E7 /* InfoPlist.xcstrings in Resources */,
+				48A9344A776E30E590374ECA /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -277,7 +306,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -296,7 +325,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.0.3;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -379,7 +408,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -392,7 +421,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.0.3;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

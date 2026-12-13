@@ -198,7 +198,7 @@ final class ProcessModel: ObservableObject {
             }
             switch mode {
             case .normal:
-                results[target.id] = app.terminate() ? .sent : .failed("Приложение отклонило запрос")
+                results[target.id] = app.terminate() ? .sent : .failed(String(localized: "The application declined the request"))
             case .force:
                 results[target.id] = Processes.sendSignal(to: target, mode: .force)
             }
@@ -231,7 +231,7 @@ final class ProcessModel: ObservableObject {
         }
         let details = remaining.compactMap { target -> String? in
             switch results[target.id] {
-            case .skipped: return "\(target.name) (\(target.id.pid)): пропущен"
+            case .skipped: return String(localized: "\(target.name) (\(target.id.pid)): skipped")
             case .failed(let error): return "\(target.name) (\(target.id.pid)): \(error)"
             default: return nil
             }

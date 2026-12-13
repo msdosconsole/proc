@@ -1,6 +1,18 @@
-# Проц 1.0.2
+# Проц
 
-Открытая утилита для просмотра и завершения процессов от команды codewright.cc. macOS 14 и новее, Apple Silicon и Intel. Интерфейс на русском.
+[![Скачать для Mac](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20Mac-2F5FE3?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/msdosconsole/proc/releases/download/v1.0.3/Proc-1.0.3-macOS-universal.zip)
+
+[English](README.en.md)
+
+Открытая утилита для просмотра и завершения процессов от команды codewright.cc. macOS 14 и новее, Apple Silicon и Intel. Интерфейс на русском и английском.
+
+## Первый запуск
+
+1. Распакуйте ZIP, перенесите **«Проц»** в **«Программы»** и откройте его.
+2. Если macOS не сможет проверить разработчика и заблокирует запуск, откройте **Системные настройки → Конфиденциальность и безопасность**.
+3. Нажмите **«Всё равно открыть»** рядом с сообщением о блокировке «Проца» и подтвердите запуск. [Справка Apple](https://support.apple.com/ru-ru/102445)
+
+По умолчанию «Проц» выбирает язык macOS. Для смены языка приложения откройте **Системные настройки → Основные → Язык и регион → Приложения**, выберите «Проц» и перезапустите его. [Смена языка приложения](https://support.apple.com/ru-ru/guide/mac-help/-mh26684/mac)
 
 ## Первые шаги
 
@@ -28,9 +40,9 @@ xcodebuild -scheme Proc -configuration Release -destination 'generic/platform=ma
 
 `Tests/smoke.sh` запускает временные процессы. Скрипт проверяет обнаружение, защиту от устаревшего PID, сохранение исключений, штатное и принудительное завершение и выполнение команды виджета без предварительной загрузки списка. Операции применяются только к тестовым процессам.
 
-## Распространение
+## Распространение своих сборок
 
-Для публичной раздачи полной версии нужны подпись Developer ID Application и нотариализация Apple. Hardened Runtime включён у основного приложения и виджета. В Xcode можно собрать архив через **Product → Archive** и выбрать **Distribute App → Developer ID**.
+Этот раздел для разработчиков, которые выпускают собственную сборку. Подпись Developer ID подтверждает её происхождение, а нотариализация позволяет Gatekeeper проверить её при первом запуске. В Xcode используйте **Product → Archive → Distribute App → Developer ID**. Hardened Runtime уже включён у приложения и виджета. Для установки готового ZIP достаточно шагов выше. [Документация Apple](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
 
 Mac App Store требует App Sandbox, который ограничивает завершение других приложений. Основная сборка «Проца» использует эту функцию для штатного и принудительного завершения. [Правило 2.4.5](https://developer.apple.com/app-store/review/guidelines/#hardware-compatibility) [Ограничения App Sandbox](https://developer.apple.com/documentation/security/protecting-user-data-with-app-sandbox)
 

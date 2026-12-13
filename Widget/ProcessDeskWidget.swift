@@ -30,7 +30,7 @@ struct ProcessWidgetView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 7) {
-            Label("Проц", systemImage: "cpu")
+            Label("Proc", systemImage: "cpu")
                 .font(.system(size: 21, weight: .semibold))
                 .widgetAccentable()
             Spacer(minLength: 1)
@@ -52,7 +52,7 @@ struct ProcessWidgetView: View {
 
     private var closeAll: some View {
         Button(intent: CloseAllIntent()) {
-            Text("Закрыть всё")
+            Text("Quit All")
                 .font(.system(size: 12, weight: .semibold))
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, minHeight: 27)
@@ -64,7 +64,7 @@ struct ProcessWidgetView: View {
 
     private var forceReview: some View {
         Link(destination: URL(string: "processdesk://review-force-all")!) {
-            Text("Принудительно…")
+            Text("Force Quit…")
                 .font(.system(size: 11, weight: .medium))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -81,8 +81,8 @@ struct ProcessDeskWidget: Widget {
         StaticConfiguration(kind: "ProcessDesk.Actions", provider: ProcessWidgetProvider()) { _ in
             ProcessWidgetView()
         }
-        .configurationDisplayName("Проц")
-        .description("Закрывайте процессы с рабочего стола.")
+        .configurationDisplayName("Proc")
+        .description("Quit processes from your desktop.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
