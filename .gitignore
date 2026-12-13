@@ -1,0 +1,17 @@
+.DS_Store
+._*
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.build/
+build/
+*.app/
+*.xcarchive/
+*.xcresult/
+*.dSYM/
+*.zip
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+*.provisionprofile
