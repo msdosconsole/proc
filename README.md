@@ -40,12 +40,6 @@ xcodebuild -scheme Proc -configuration Release -destination 'generic/platform=ma
 
 `Tests/smoke.sh` запускает временные процессы. Скрипт проверяет обнаружение, защиту от устаревшего PID, сохранение исключений, штатное и принудительное завершение и выполнение команды виджета без предварительной загрузки списка. Операции применяются только к тестовым процессам.
 
-## Распространение своих сборок
-
-Этот раздел для разработчиков, которые выпускают собственную сборку. Подпись Developer ID подтверждает её происхождение, а нотариализация позволяет Gatekeeper проверить её при первом запуске. В Xcode используйте **Product → Archive → Distribute App → Developer ID**. Hardened Runtime уже включён у приложения и виджета. Для установки готового ZIP достаточно шагов выше. [Документация Apple](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
-
-Mac App Store требует App Sandbox, который ограничивает завершение других приложений. Основная сборка «Проца» использует эту функцию для штатного и принудительного завершения. [Правило 2.4.5](https://developer.apple.com/app-store/review/guidelines/#hardware-compatibility) [Ограничения App Sandbox](https://developer.apple.com/documentation/security/protecting-user-data-with-app-sandbox)
-
 ## Лицензия
 
 [MIT](LICENSE).

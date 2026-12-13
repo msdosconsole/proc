@@ -40,12 +40,6 @@ xcodebuild -scheme Proc -configuration Release -destination 'generic/platform=ma
 
 `Tests/smoke.sh` starts temporary processes to test discovery, stale PID protection, exclusions, normal and forced quits, and the widget command before the app loads its process list. The tests only act on their own processes.
 
-## Distributing your own builds
-
-This section is for developers distributing a build they made. Developer ID identifies the signer, and notarization lets Gatekeeper verify the build at first launch. In Xcode, use **Product → Archive → Distribute App → Developer ID**. Hardened Runtime is already enabled for the app and widget. To install the ZIP above, follow the first-launch steps. [Apple developer documentation](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
-
-The Mac App Store requires App Sandbox, which restricts quitting other apps. Proc’s full build relies on this capability for normal and forced quits. [App Review guideline 2.4.5](https://developer.apple.com/app-store/review/guidelines/#hardware-compatibility) [App Sandbox restrictions](https://developer.apple.com/documentation/security/protecting-user-data-with-app-sandbox)
-
 ## License
 
 [MIT](LICENSE).
