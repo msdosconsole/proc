@@ -6,6 +6,15 @@
 
 Proc is an open-source utility from codewright.cc for viewing and quitting processes. It supports macOS 14 and later on Apple Silicon and Intel, with English and Russian interfaces.
 
+![Proc's process list and CPU graph with sample data](docs/media/proc-en.png)
+
+<details>
+<summary>See how to quit processes in batches with exclusions (GIF)</summary>
+
+![Proc quits seven sample processes and keeps Focus Timer running](docs/media/proc-en.gif)
+
+</details>
+
 ## First launch
 
 1. Unzip the download, move **Proc** to **Applications**, and try opening it.
