@@ -51,19 +51,32 @@ struct ProcessWidgetView: View {
     }
 
     private var closeAll: some View {
-        Button(intent: CloseAllIntent()) {
-            Text("Quit All")
-                .font(.system(size: 12, weight: .semibold))
-                .lineLimit(1)
-                .frame(maxWidth: .infinity, minHeight: 27)
+        Group {
+            if WidgetSigning.supportsDirectQuit {
+                Button(intent: CloseAllIntent()) {
+                    quitLabel("Quit All")
+                }
+            } else {
+                Link(destination: WidgetReview.quitAll.url) {
+                    quitLabel("Quit All…")
+                }
+            }
         }
         .buttonStyle(.plain)
         .foregroundStyle(accent)
         .background(accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 7))
     }
 
+    private func quitLabel(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(.system(size: 12, weight: .semibold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .frame(maxWidth: .infinity, minHeight: 27)
+    }
+
     private var forceReview: some View {
-        Link(destination: URL(string: "processdesk://review-force-all")!) {
+        Link(destination: WidgetReview.forceQuitAll.url) {
             Text("Force Quit…")
                 .font(.system(size: 11, weight: .medium))
                 .lineLimit(1)
@@ -78,7 +91,7 @@ struct ProcessWidgetView: View {
 @main
 struct ProcessDeskWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "ProcessDesk.Actions", provider: ProcessWidgetProvider()) { _ in
+        StaticConfiguration(kind: WidgetReview.widgetKind, provider: ProcessWidgetProvider()) { _ in
             ProcessWidgetView()
         }
         .configurationDisplayName("Proc")

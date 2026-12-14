@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 @main
 struct ProcApp: App {
@@ -8,9 +9,12 @@ struct ProcApp: App {
     var body: some Scene {
         Window("Proc", id: "processes") {
             ProcessWindow(model: model)
+                .task {
+                    WidgetCenter.shared.reloadTimelines(ofKind: WidgetReview.widgetKind)
+                }
                 .onOpenURL { url in
-                    guard url.absoluteString == "processdesk://review-force-all" else { return }
-                    Task { await model.prepareAllFromWidget() }
+                    guard let review = WidgetReview(rawValue: url.absoluteString) else { return }
+                    Task { await model.prepareWidgetReview(review) }
                 }
         }
         .defaultSize(width: 1000, height: 660)

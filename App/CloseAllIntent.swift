@@ -1,6 +1,14 @@
 import AppIntents
 import Foundation
 
+enum WidgetReview: String {
+    case quitAll = "processdesk://review-quit-all"
+    case forceQuitAll = "processdesk://review-force-all"
+
+    static let widgetKind = "ProcessDesk.Actions"
+    var url: URL { URL(string: rawValue)! }
+}
+
 struct CloseAllIntent: AppIntent {
     static let title: LocalizedStringResource = "Quit All Processes"
     static let description = IntentDescription("Quits eligible processes normally, respecting your exclusions.")

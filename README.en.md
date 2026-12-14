@@ -1,6 +1,6 @@
 # Proc
 
-[![Download for Mac](https://img.shields.io/badge/Download_for_Mac-2F5FE3?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/msdosconsole/proc/releases/download/v1.0.3/Proc-1.0.3-macOS-universal.zip)
+[![Download for Mac](https://img.shields.io/badge/Download_for_Mac-2F5FE3?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/msdosconsole/proc/releases/download/v1.0.4/Proc-1.0.4-macOS-universal.zip)
 
 [Русский](README.md)
 
@@ -34,7 +34,7 @@ Proc uses your macOS language by default. To change it for this app, open **Syst
 
 ## Widget
 
-Open Proc, choose **Edit Widgets** on the desktop, and look for Proc. **Quit All** opens the app and requests a normal quit for eligible processes while respecting your exclusions. **Force Quit…** opens the target list for confirmation.
+Open Proc, choose **Edit Widgets** on the desktop, and look for Proc. In the GitHub build, **Quit All…** shows the processes eligible to quit and skips your exclusions. Click **Quit** to send a normal quit request. **Force Quit…** shows the list for confirmation before force quitting.
 
 ## Build and test
 

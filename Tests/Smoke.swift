@@ -74,12 +74,31 @@ struct Smoke {
         let excludedPath = try require(excludedProcess.path)
         defaults.set([excludedPath], forKey: "BulkExclusions")
         let identities = Set([ordinaryProcess.id, excludedProcess.id])
-        let coldModel = ProcessModel(defaults: defaults, capture: {
+        let capture: @Sendable () -> [RunningProcess] = {
             identities.compactMap { original in
                 guard let current = Processes.read(original.pid), current.id == original else { return nil }
                 return current
             }
-        })
+        }
+        let reviewModel = ProcessModel(defaults: defaults, capture: capture)
+        let review = try require(WidgetReview(rawValue: WidgetReview.quitAll.url.absoluteString))
+        await reviewModel.prepareWidgetReview(review)
+        try check(reviewModel.hasSnapshot && reviewModel.plan?.mode == .normal
+                  && reviewModel.plan?.targets.map(\.id) == [ordinaryProcess.id],
+                  "Cold widget link prepares a normal quit and omits the excluded process")
+        try check(ordinary.isRunning && excluded.isRunning,
+                  "Opening the widget link only prepares the quit")
+        await reviewModel.prepareWidgetReview(.forceQuitAll)
+        try check(reviewModel.plan?.mode == .normal, "A second widget link preserves the open confirmation")
+        reviewModel.plan = nil
+        await reviewModel.prepareWidgetReview(.forceQuitAll)
+        try check(reviewModel.plan?.mode == .force && reviewModel.plan?.targets.map(\.id) == [ordinaryProcess.id],
+                  "The force-quit widget link still prepares its own confirmation")
+        reviewModel.plan = nil
+        try check(WidgetReview(rawValue: WidgetReview.quitAll.rawValue + "?confirm=true") == nil,
+                  "The widget URL only accepts the fixed review routes")
+
+        let coldModel = ProcessModel(defaults: defaults, capture: capture)
         try check(!coldModel.hasSnapshot, "Widget handler starts with a fresh model")
         _ = try await CloseAllIntent().perform(using: coldModel)
         try check(coldModel.hasSnapshot && coldModel.report?.exited == 1 && !ordinary.isRunning,
@@ -100,6 +119,10 @@ struct Smoke {
         _ = try await CloseAllIntent().perform(using: coldModel)
         try check(coldModel.report?.exited == 0 && excluded.isRunning,
                   "Widget handler reports zero targets when only excluded processes remain")
+        await reviewModel.prepareWidgetReview(.quitAll)
+        try check(reviewModel.plan == nil && reviewModel.report?.exited == 0
+                  && reviewModel.report?.details.isEmpty == false,
+                  "A widget link with no eligible processes gives feedback")
     }
 
     private static func launch(_ executable: URL, arguments: [String] = []) throws -> Process {

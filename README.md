@@ -1,6 +1,6 @@
 # Проц
 
-[![Скачать для Mac](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20Mac-2F5FE3?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/msdosconsole/proc/releases/download/v1.0.3/Proc-1.0.3-macOS-universal.zip)
+[![Скачать для Mac](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20Mac-2F5FE3?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/msdosconsole/proc/releases/download/v1.0.4/Proc-1.0.4-macOS-universal.zip)
 
 [English](README.en.md)
 
@@ -34,7 +34,7 @@
 
 ## Виджет
 
-Запустите «Проц», откройте **«Изменить виджеты»** на рабочем столе и найдите «Проц». **«Закрыть всё»** запрашивает запуск основного приложения и штатное завершение процессов с учётом исключений. **«Принудительно…»** открывает список целей для подтверждения.
+Запустите «Проц», откройте **«Изменить виджеты»** на рабочем столе и найдите «Проц». В сборке из GitHub **«Завершить все…»** открывает список с учётом исключений. Нажмите **«Завершить»**, чтобы отправить запрос на штатный выход. **«Принудительно…»** показывает список перед принудительным завершением.
 
 ## Сборка и проверка
 

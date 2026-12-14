@@ -158,11 +158,18 @@ final class ProcessModel: ObservableObject {
         plan = StopPlan(targets: targets, mode: mode)
     }
 
-    func prepareAllFromWidget() async {
+    func prepareWidgetReview(_ review: WidgetReview) async {
         guard !running, plan == nil else { return }
         await refresh()
-        guard plan == nil else { return }
-        prepare(bulkTargets, mode: .force)
+        guard !running, plan == nil else { return }
+
+        let mode: StopMode = review == .forceQuitAll ? .force : .normal
+        let targets = bulkTargets
+        guard !targets.isEmpty else {
+            showNoEligibleProcesses(mode: mode)
+            return
+        }
+        prepare(targets, mode: mode)
     }
 
     func closeAllFromWidget() async throws {
@@ -171,10 +178,17 @@ final class ProcessModel: ObservableObject {
         guard !running, plan == nil else { throw WidgetCommandError.busy }
         let targets = bulkTargets
         if targets.isEmpty {
-            report = StopReport(mode: .normal, exited: 0, remaining: [], relaunched: [], details: [])
+            showNoEligibleProcesses(mode: .normal)
             return
         }
         await execute(targets, mode: .normal)
+    }
+
+    private func showNoEligibleProcesses(mode: StopMode) {
+        report = StopReport(
+            mode: mode, exited: 0, remaining: [], relaunched: [],
+            details: [String(localized: "No eligible processes to quit.")]
+        )
     }
 
     func execute(_ targets: [RunningProcess], mode: StopMode) async {
